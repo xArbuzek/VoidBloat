@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Test engine
+        run: dotnet test tests/VoidBloat.Core.Tests -c Release
+      - name: Build app (x64)
+        run: dotnet build src/VoidBloat.App/VoidBloat.App.csproj -c Release -p:Platform=x64
