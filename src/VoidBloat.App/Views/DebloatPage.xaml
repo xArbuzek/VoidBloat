@@ -1,0 +1,112 @@
+<Page
+    x:Class="VoidBloat.App.Views.DebloatPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:VoidBloat.App.ViewModels"
+    xmlns:local="using:VoidBloat.App.Services"
+    NavigationCacheMode="Required"
+    Loaded="Page_Loaded">
+
+    <Grid Padding="32,16,32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="2">
+            <TextBlock Text="Debloat Windows" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock
+                Text="Only well-known, non-essential preinstalled apps are listed. Core Windows components, the Microsoft Store, Edge and Windows Security are never offered."
+                TextWrapping="Wrap" Opacity="0.7" />
+        </StackPanel>
+
+        <InfoBar
+            Grid.Row="1"
+            IsOpen="{x:Bind ViewModel.ShowAdminWarning}"
+            IsClosable="False"
+            Severity="Informational"
+            Title="Current-user removal only"
+            Message="Without administrator rights, apps are removed for your account only and may return for new users.">
+            <InfoBar.ActionButton>
+                <Button Content="Restart as administrator" Click="Elevate_Click" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button
+                    Content="Remove selected…"
+                    Style="{StaticResource AccentButtonStyle}"
+                    IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}"
+                    Click="Remove_Click" />
+                <Button Content="Select all Safe" Click="SelectSafe_Click" />
+                <Button Content="Clear selection" Click="Clear_Click" />
+                <Button Content="Rescan" IsEnabled="{x:Bind ViewModel.IsNotBusy, Mode=OneWay}" Click="Rescan_Click" />
+                <TextBlock Text="{x:Bind ViewModel.SelectedCountText, Mode=OneWay}" VerticalAlignment="Center" Opacity="0.7" />
+            </StackPanel>
+        </Border>
+
+        <AutoSuggestBox
+            Grid.Row="3"
+            PlaceholderText="Search apps…"
+            QueryIcon="Find"
+            Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <ScrollViewer Grid.Row="4">
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DebloatGroupViewModel">
+                        <StackPanel Spacing="8" Margin="0,0,0,16" Visibility="{x:Bind local:Vis.Of(IsVisible), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Title}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <ItemsControl ItemsSource="{x:Bind Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DebloatItemViewModel">
+                                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8" Visibility="{x:Bind local:Vis.Of(IsVisible), Mode=OneWay}">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Top" />
+                                                <StackPanel Grid.Column="1" Spacing="4">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                        <Border BorderBrush="{x:Bind RiskBrush}" BorderThickness="1" CornerRadius="4" Padding="6,1">
+                                                            <TextBlock Text="{x:Bind RiskText}" Foreground="{x:Bind RiskBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{x:Bind Description}" TextWrapping="Wrap" Opacity="0.85" />
+                                                    <Expander Header="Details" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                        <StackPanel Spacing="8">
+                                                            <StackPanel Spacing="2">
+                                                                <TextBlock Text="If you remove it" FontWeight="SemiBold" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                                <TextBlock Text="{x:Bind Consequences}" TextWrapping="Wrap" />
+                                                            </StackPanel>
+                                                            <StackPanel Spacing="2">
+                                                                <TextBlock Text="Package" FontWeight="SemiBold" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                                <TextBlock Text="{x:Bind PackageName}" IsTextSelectionEnabled="True" FontFamily="Consolas" FontSize="12" Opacity="0.8" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </Expander>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="12">
+            <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</Page>

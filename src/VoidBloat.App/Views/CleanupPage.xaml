@@ -1,0 +1,60 @@
+<Page
+    x:Class="VoidBloat.App.Views.CleanupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required">
+
+    <Grid Padding="32,16,32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="2">
+            <TextBlock Text="System Cleanup" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Clean temporary files, application caches, and system logs to free up disk space." Opacity="0.7" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <InfoBar
+            Grid.Row="1"
+            IsOpen="{x:Bind ViewModel.ShowAdminWarning}"
+            IsClosable="False"
+            Severity="Informational"
+            Title="Administrator Rights Recommended"
+            Message="Cleaning application cache and deep system temp files requires administrator privileges.">
+        </InfoBar>
+
+        <StackPanel Grid.Row="2" Spacing="16">
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Temporary Files" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="Clean user and system temporary files safely." Opacity="0.7" />
+                    <Button Content="Clean Temporary Files" Click="CleanTemp_Click" Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Application Cache" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="Remove cached application data from web browsers and Windows features." Opacity="0.7" />
+                    <Button Content="Clean Application Cache" Click="CleanCache_Click" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="System Logs" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="Check and clean old Windows system error logs." Opacity="0.7" />
+                    <Button Content="Check System Logs" Click="CleanLogs_Click" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12">
+            <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,57 @@
+<Page
+    x:Class="VoidBloat.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,16,32,32" Spacing="16">
+            <TextBlock Text="Dashboard" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="System" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.OsName, Mode=OneWay}" FontWeight="SemiBold" />
+                    <TextBlock Text="{x:Bind ViewModel.OsVersion, Mode=OneWay}" Opacity="0.7" />
+                    <TextBlock Text="{x:Bind ViewModel.Machine, Mode=OneWay}" Opacity="0.7" />
+                    <TextBlock Text="{x:Bind ViewModel.CpuName, Mode=OneWay}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <TextBlock Text="{x:Bind ViewModel.GpuName, Mode=OneWay}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.RamTotalText, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Live usage" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.CpuText, Mode=OneWay}" />
+                        <ProgressBar Maximum="100" Value="{x:Bind ViewModel.CpuPercent, Mode=OneWay}" />
+                        <TextBlock Text="CPU" Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.RamText, Mode=OneWay}" />
+                        <ProgressBar Maximum="100" Value="{x:Bind ViewModel.RamPercent, Mode=OneWay}" />
+                        <TextBlock Text="Memory" Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{x:Bind ViewModel.DiskText, Mode=OneWay}" />
+                        <ProgressBar Maximum="100" Value="{x:Bind ViewModel.DiskPercent, Mode=OneWay}" />
+                        <TextBlock Text="System drive" Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Status" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.AdminStatus}" TextWrapping="Wrap" />
+                    <TextBlock
+                        Text="Quick optimization opens the Balanced profile so you can review every change before anything is applied."
+                        TextWrapping="Wrap" Opacity="0.7" />
+                    <Button Content="Quick optimization (review Balanced profile)" Click="QuickOptimize_Click" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,62 @@
+<Page
+    x:Class="VoidBloat.App.Views.NetworkPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required"
+    Loaded="Page_Loaded">
+
+    <Grid Padding="32,16,32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="2">
+            <TextBlock Text="Network Optimization" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Diagnose your connection, flush DNS cache, and reset network settings." Opacity="0.7" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <InfoBar
+            Grid.Row="1"
+            IsOpen="{x:Bind ViewModel.ShowAdminWarning}"
+            IsClosable="False"
+            Severity="Warning"
+            Title="Administrator Rights Required"
+            Message="Flushing DNS and resetting network settings requires running VoidBloat as administrator.">
+        </InfoBar>
+
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Spacing="16">
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Actions" FontWeight="SemiBold" FontSize="16" />
+                        <Button Content="Flush DNS Cache" Click="FlushDns_Click" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="Reset Network" Click="ResetNetwork_Click" HorizontalAlignment="Stretch" />
+                        <Button Content="Refresh Info" Click="Refresh_Click" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                <ScrollViewer>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Diagnostics Output" FontWeight="SemiBold" FontSize="16" />
+                        <TextBlock Text="{x:Bind ViewModel.DiagnosticOutput, Mode=OneWay}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12">
+            <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Page>
