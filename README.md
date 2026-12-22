@@ -30,13 +30,21 @@ Organized by category with risk levels:
 - ✅ **Network diagnostics** – Full system information display
 - ✅ **Safe by default** – Tweaks categorized by risk level
 
+## Download
+
+**Get the latest release:** [GitHub Releases](https://github.com/xArbuzek/VoidBloat/releases)
+
+Download the `win-x64-selfcontained.zip`, extract it, and run `VoidBloat.exe` — no .NET installation required.
+
 ## How to Use
 
-1. **Run** `VoidBloat.exe` (no .NET installation required)
-2. **Navigate** using the left menu: Cleanup, Network, or System Optimization
-3. **Select tweaks** – Browse the 56 tweaks, filtered by risk level
-4. **Review changes** – See what each tweak modifies before applying
-5. **Apply & Undo** – All changes are journaled and can be reversed
+1. **Extract** the downloaded ZIP to a folder
+2. **Open** the `win-x64-selfcontained` folder
+3. **Double-click** `VoidBloat.exe` (run as administrator for system tweaks)
+4. **Navigate** using the left menu: Cleanup, Network, or System Optimization
+5. **Select tweaks** – Browse the 56 tweaks, filtered by risk level
+6. **Review changes** – See what each tweak modifies before applying
+7. **Apply & Undo** – All changes are journaled and can be reversed
 
 ## Build Information
 
