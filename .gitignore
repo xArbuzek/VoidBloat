@@ -1,0 +1,35 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+artifacts/
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+launchSettings.json
+# NuGet / packaging
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+*.msix
+*.msixbundle
+*.appx
+*.pfx
+*.snk
+# Tests
+TestResults/
+*.trx
+coverage*.xml
+# Logs and OS files
+*.log
+Thumbs.db
+.DS_Store
+# Secrets (never commit)
+.env
+*.secrets.json
